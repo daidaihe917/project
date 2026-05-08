@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传感器技术 - 专业课程学习平台</title>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 全局变量 */
+        :root {
+            --primary-color: #2563eb; /* 主色调：科技蓝 */
+            --secondary-color: #1e40af;
+            --light-color: #f8fafc;
+            --dark-color: #1e293b;
+            --gray-color: #64748b;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 头部横幅 */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(30, 64, 175, 0.9)), url('https://images.unsplash.com/photo-1556740755-90de374c12ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 6rem 5%;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: white;
+            color: var(--primary-color);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* 通用容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--dark-color);
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* 课程介绍 */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--gray-color);
+        }
+
+        /* 核心知识点卡片 */
+        .knowledge {
+            background: var(--light-color);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .card p {
+            color: var(--gray-color);
+        }
+
+        /* 应用领域 */
+        .application {
+            background: white;
+        }
+
+        .app-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .app-item {
+            padding: 12px 24px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        /* 教学团队 */
+        .team {
+            background: var(--light-color);
+        }
+
+        .teacher-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .teacher-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 4px solid var(--primary-color);
+        }
+
+        /* 学习资源 */
+        .resource {
+            background: white;
+        }
+
+        .resource-list {
+            list-style: none;
+        }
+
+        .resource-list li {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .resource-list a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-microchip"></i> 传感器技术
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">课程介绍</a></li>
+            <li><a href="#knowledge">核心知识</a></li>
+            <li><a href="#application">应用领域</a></li>
+            <li><a href="#team">教学团队</a></li>
+            <li><a href="#resource">学习资源</a></li>
+        </ul>
+    </nav>
+
+    <!-- 头部横幅 -->
+    <section class="hero" id="home">
+        <h1>传感器技术 专业课程</h1>
+        <p>掌握现代感知技术核心，探索物联网、智能检测、自动化控制的基础与应用，培养工程实践与创新能力</p>
+        <a href="#about" class="btn">开始学习</a>
+    </section>
+
+    <!-- 课程介绍 -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">课程介绍</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>《传感器技术》是电子信息工程、自动化、物联网工程、测控技术与仪器等专业的核心专业课程，是连接物理世界与数字世界的桥梁技术。</p>
+                    <p>本课程系统讲解各类传感器的工作原理、结构特性、测量电路、标定方法及工程应用，重点培养学生对传感器的选型、使用、调试与系统设计能力。</p>
+                    <p>课程理论结合实践，配套实验教学与项目实训，为学生从事智能检测、物联网、智能制造、机器人等领域工作奠定坚实基础。</p>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1517021897933-0e0319cfbc28?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="传感器实验" width="100%" border-radius="10px">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心知识点 -->
+    <section class="knowledge" id="knowledge">
+        <div class="container">
+            <h2 class="section-title">核心知识点</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>传感器基础理论</h3>
+                    <p>传感器定义、分类、性能指标、误差分析、标定与校准方法</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-temperature-half"></i>
+                    <h3>物理量传感器</h3>
+                    <p>温度、压力、位移、速度、加速度、流量、液位等传感器原理</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-wave-square"></i>
+                    <h3>信号调理电路</h3>
+                    <p>电桥、放大、滤波、线性化、A/D转换、信号传输技术</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>新型传感器</h3>
+                    <p>光纤传感器、生物传感器、气体传感器、MEMS传感器、智能传感器</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 应用领域 -->
+    <section class="application" id="application">
+        <div class="container">
+            <h2 class="section-title">传感器应用领域</h2>
+            <div class="app-list">
+                <div class="app-item">物联网IoT</div>
+                <div class="app-item">工业自动化</div>
+                <div class="app-item">智能汽车</div>
+                <div class="app-item">智能家居</div>
+                <div class="app-item">医疗健康</div>
+                <div class="app-item">环境监测</div>
+                <div class="app-item">机器人技术</div>
+                <div class="app-item">航空航天</div>
+                <div class="app-item">智能制造</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教学团队 -->
+    <section class="team" id="team">
+        <div class="container">
+            <h2 class="section-title">教学团队</h2>
+            <div class="teacher-card">
+                <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="授课教师">
+                <h3>张教授</h3>
+                <p>博士 / 硕士生导师</p>
+                <p>研究方向：智能检测技术、传感器系统设计、物联网感知技术</p>
+                <p>从事传感器技术教学与科研15年，主持多项省部级科研项目</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学习资源 -->
+    <section class="resource" id="resource">
+        <div class="container">
+            <h2 class="section-title">学习资源</h2>
+            <ul class="resource-list">
+                <li><i class="fas fa-book"></i> 推荐教材：《传感器原理及应用》（第5版）</li>
+                <li><i class="fas fa-file-pdf"></i> <a href="#">课程课件与讲义下载</a></li>
+                <li><i class="fas fa-flask"></i> <a href="#">实验指导书与实训项目</a></li>
+                <li><i class="fas fa-video"></i> <a href="#">课程教学视频</a></li>
+                <li><i class="fas fa-question-circle"></i> <a href="#">在线答疑与学习论坛</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2025 传感器技术课程 | 电子信息工程学院 | 版权所有</p>
+        <p>联系我们：sensor@university.edu</p>
+    </footer>
+</body>
+</html>
